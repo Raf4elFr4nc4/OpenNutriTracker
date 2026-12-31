@@ -58,11 +58,11 @@ void main() {
     expect(labels.title, lookupS(const Locale('de')).trendsCaloriesLabel);
   });
 
-  test('falls back to English for a language the app does not ship', () {
+  test('falls back to Portuguese for a language the app does not ship', () {
     AppLocale.select('xx_YY');
 
     final labels = CalorieWidgetLabels.forAppLocale(snapshot);
 
-    expect(labels.title, 'Calories');
+    expect(labels.title, lookupS(const Locale('pt')).trendsCaloriesLabel);
   });
 }

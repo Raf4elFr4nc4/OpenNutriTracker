@@ -104,7 +104,9 @@ class OFFProductDTO {
     String? knownName,
   }) {
     final String? localeName = switch (supportedLanguage) {
-      SupportedLanguage.pl || SupportedLanguage.zh => product_name,
+      SupportedLanguage.pl ||
+      SupportedLanguage.zh ||
+      SupportedLanguage.pt => product_name,
       _ => _nameIn(supportedLanguage),
     };
     if (_present(localeName)) return localeName;
@@ -130,7 +132,9 @@ class OFFProductDTO {
     SupportedLanguage.uk => product_name_uk,
     SupportedLanguage.hu => product_name_hu,
     SupportedLanguage.es => product_name_es,
-    SupportedLanguage.pl || SupportedLanguage.zh => null,
+    SupportedLanguage.pl ||
+    SupportedLanguage.zh ||
+    SupportedLanguage.pt => null,
   };
 
   static bool _present(String? name) => name != null && name.isNotEmpty;
