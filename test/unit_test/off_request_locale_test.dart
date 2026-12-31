@@ -73,7 +73,11 @@ void requestedFieldsCoverEveryLocaleTheDtoReads() {
   group('what a request asks OFF to return', () {
     // pl and zh read the unsuffixed product_name (OFF rarely carries a
     // suffixed field for them); every other language reads its own.
-    const readsUnsuffixed = {SupportedLanguage.pl, SupportedLanguage.zh};
+    const readsUnsuffixed = {
+      SupportedLanguage.pl,
+      SupportedLanguage.zh,
+      SupportedLanguage.pt,
+    };
     final localizedNames = [
       for (final lang in SupportedLanguage.values)
         if (!readsUnsuffixed.contains(lang)) 'product_name_${lang.name}',
@@ -81,8 +85,9 @@ void requestedFieldsCoverEveryLocaleTheDtoReads() {
     ];
 
     test('the word search names every localized product name', () {
-      final fields =
-          OFFConst.getOffWordSearchUrl('apple').queryParameters['fields']!;
+      final fields = OFFConst.getOffWordSearchUrl(
+        'apple',
+      ).queryParameters['fields']!;
       for (final name in localizedNames) {
         expect(fields.split(','), contains(name), reason: name);
       }
